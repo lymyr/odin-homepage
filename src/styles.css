@@ -47,6 +47,7 @@ h1, h2, h3, h4, h5, h6 {
 
 :root {
   --main-color: rgb(72, 170, 219);
+  --desc-color: rgb(78, 78, 78);
   --spacing-inline: 12px;
   --spacing-block: 16px;
 
@@ -61,11 +62,20 @@ h1, h2, h3, h4, h5, h6 {
 }
 body {
   display:flex;
+  gap:6rem;
   flex-direction: column;
   align-items: center;
+  overflow-x: hidden;
 }
 
-body > * {
+header,
+.footer-wrapper,
+main {
+  max-width: 120rem;
+}
+
+main,
+footer {
   width: 100%;
 }
 
@@ -73,6 +83,7 @@ h2 {
   font-family: Oswald, 'Courier New', Courier, monospace;
   text-align: center;
   font-size: 2.4rem;
+  margin-bottom: 1.5rem;
 }
 svg {
   width: var(--svg-size);
@@ -81,12 +92,15 @@ svg {
 /* header styles */
 header {
   position: relative;
-}
-header > div {
   margin: var(--spacing-block) var(--spacing-inline);
 }
 
+header p {
+  color: var(--desc-color);
+}
+
 .header-pic {
+  margin: var(--spacing-block) var(--spacing-inline);
   background-image: url("assets/dab-pexels-khezez.jpg");
   background-size:cover;
   background-repeat: no-repeat;
@@ -98,7 +112,9 @@ header > div {
   box-shadow: 2px 2px 8px gray;
 }
 
-.header-pic h1 {
+.header-pic::after {
+  z-index: 1;
+  content:"Rizzler Dabbington";
   font-size: 3rem;
   color: white;
   text-shadow: 1px 1px 4px black;
@@ -106,21 +122,25 @@ header > div {
   line-height: 3rem;
 }
 
-.header-info {
-  /* background-color: white; */
-  margin: 0;
-  padding: var(--spacing-inline);
-  padding-block: 0;
+.header-pic::before {
+  content: "Photo by khezez  | خزاز from Pexels";
+  font-size: 0.4rem;
+  color:white;
+  opacity: 0.5;
+  position: absolute;
+  top:3rem;
+  left: 2rem;
+  text-shadow: 1px 1px 2px black;
 }
 
-.header-info ul {
+header ul {
   margin-top: 8px;
   display: flex;
   justify-content: center;
   gap: 16px;
 }
 
-.header-info ul svg {
+header ul svg {
   fill: rgb(0, 0, 0);
 }
 
@@ -134,11 +154,11 @@ header::before {
   content: "";
   position: absolute;
   z-index: -1;
-  width: 100vw;
-  height: 100%;
+  width: 200vw;
+  height: 300%;
   background-color: var(--main-color);
   margin: 0;
-  transform: translate(0px, -70%) rotate(-12deg) scale(140%);
+  transform: translate(-50vw, -95%) rotate(-12deg) scale(140%);
   transform-origin: center 75%;
 }
 
@@ -158,6 +178,15 @@ article {
   grid-template-rows: var(--article-pic-height) var(--article-desc-height);
   box-shadow: 1px 1px 4px gray;
   padding: 12px;
+}
+
+article h3 {
+  font-size: 1.4rem;
+}
+
+article section p {
+  margin-top: 0.7rem;
+  color: var(--desc-color);
 }
 article svg {
   width: var(--work-svg-size);
@@ -184,21 +213,29 @@ article section > div ul {
 
 /* footer styles */
 footer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  width: 100%;
+  max-width: 100vw;
+  display:flex;
+  justify-content: center;
   background-color: var(--main-color);
-  color:white;
 }
 
-footer > div {
+.footer-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px;
+  width: 100%;
+  color:white;
+  padding-top: 2rem;
+}
+
+.footer-wrapper > div  {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  margin-inline: var(--spacing-inline);
 }
 
-footer > div ul:nth-of-type(2) {
+.footer-wrapper > div ul:nth-of-type(2) {
   display: flex;
   gap: 16px;
   justify-content: center;
@@ -207,7 +244,9 @@ footer > div ul:nth-of-type(2) {
 footer svg {
   width: 3rem;
 }
-
+footer ul:first-of-type li svg {
+  height: 0;
+}
 footer picture {
   width: 100%;
 }
@@ -217,14 +256,104 @@ footer img {
   width: 100%;
 }
 
-footer p {
-  margin-inline: var(--spacing-inline);
-}
-
-footer > div > p:nth-child(2) {
+.footer-wrapper > div > p:nth-child(2) {
   font-size: 1.4rem;
 }
 
-footer > div ul:nth-of-type(2) li:nth-child(2) path:nth-child(2) {
+.footer-wrapper > div ul:nth-of-type(2) li:nth-child(2) path:nth-child(2) {
   fill: var(--main-color);
+}
+
+@media screen and (min-width: 600px) {
+  :root {
+    --spacing-inline: 52px;
+    --spacing-block: 16px;
+  }
+
+  /* header styles */
+  header {
+    background-color: white;
+    box-shadow: 1px 1px 4px gray;
+    padding: 32px;
+    margin-top: 180px;
+  }
+  header h2 {
+    margin-top: min(calc(4rem - 5vw), 4rem);
+  }
+  header ul {
+    justify-content: end;
+  }
+
+  .header-pic {
+    position: relative;
+    width: 300px;
+    height: 240px;
+    margin: -8rem 1rem 0 0;
+    float: left;
+    transform: scale(120%);
+    transform-origin: bottom right;
+  }
+
+  .header-pic::after {
+    position: absolute;
+    top: 2rem;
+    right: max(calc(1rem - 32vw), -20rem);
+    font-size: 2.8rem;
+  }
+
+  /* main styles */
+  .work-wrapper {
+    gap: 2rem;
+  }
+
+  /* footer styles */
+  .footer-wrapper {
+    flex-wrap: nowrap;
+    padding-block: 4rem;
+    gap: 24px;
+    align-items: center;
+    margin-inline: var(--spacing-inline);
+  }
+  .footer-wrapper > div {
+    margin-inline: 0;
+  }
+
+  .footer-wrapper picture {
+    height: 100%;
+  }
+  .footer-wrapper img {
+    min-height: 100%;
+  }
+
+  .footer-wrapper h2 {
+    margin-bottom: 0;
+    text-align: left;
+  }
+  .footer-wrapper > div {
+    gap: 1.5rem;
+  }
+  .footer-wrapper li {
+    display:flex;
+    align-items: center;
+    margin: 0;
+  }
+  .footer-wrapper ul:first-of-type svg {
+    height: 1rem;
+    width: fit-content;
+    margin-right: 0.5rem;
+    fill: white;
+  }
+
+  .footer-wrapper > div ul:nth-of-type(2) {
+    justify-content:start;
+    align-items: start;
+  }
+  .footer-wrapper > div ul:nth-of-type(2) svg {
+    height: 2rem;
+    width: fit-content;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+
 }
