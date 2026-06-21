@@ -104,7 +104,7 @@ header p {
   background-image: url("assets/dab-pexels-khezez.jpg");
   background-size:cover;
   background-repeat: no-repeat;
-  min-height: 300px;
+  min-height: 600px;
   background-position: center;
   padding: 12px 24px;
   display:flex;
@@ -177,11 +177,14 @@ article {
   display: grid;
   grid-template-rows: var(--article-pic-height) var(--article-desc-height);
   box-shadow: 1px 1px 4px gray;
-  padding: 12px;
 }
 
 article h3 {
   font-size: 1.4rem;
+}
+
+article section {
+  padding: 16px;
 }
 
 article section p {
@@ -287,6 +290,7 @@ footer img {
   .header-pic {
     position: relative;
     width: 220px;
+    min-height: 300px;
     margin: -4rem 1rem 0 0;
     float: left;
     transform: scale(130%);
@@ -361,6 +365,7 @@ footer img {
   }
 
   header {
+    margin-top: 10rem;
     font-size: 24px;
     padding-left: 400px;
     position: relative;
@@ -389,7 +394,7 @@ footer img {
     right:auto;
     top: auto;
     bottom: 1rem;
-    font-size: 2rem;
+    font-size: 3.5rem;
     display:block
   }
 }
@@ -399,4 +404,41 @@ footer img {
   main {
     padding: 0;
   }
+}
+
+
+/* misc style */
+article > div {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+}
+
+article:nth-child(1) > div {
+  background-color: rgb(141, 141, 210);
+}
+
+article:nth-child(2) > div {
+  background-color: rgb(197, 210, 141);
+}
+
+article:nth-child(3) > div {
+  background-color: rgb(187, 141, 210);
+}
+
+article:nth-child(4) > div {
+  background-color: rgb(210, 148, 141);
+}
+
+article:nth-child(5) > div {
+  background-color: rgb(112, 140, 141);
+}
+
+article:nth-child(6) > div {
+  background-color: rgb(141, 121, 112);
+}
+
+article:nth-child(7) > div {
+  background-color: rgb(141, 112, 130);
 }
