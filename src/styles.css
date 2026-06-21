@@ -286,11 +286,10 @@ footer img {
 
   .header-pic {
     position: relative;
-    width: 300px;
-    height: 240px;
-    margin: -8rem 1rem 0 0;
+    width: 220px;
+    margin: -4rem 1rem 0 0;
     float: left;
-    transform: scale(120%);
+    transform: scale(130%);
     transform-origin: bottom right;
   }
 
@@ -359,26 +358,30 @@ footer img {
 @media screen and (min-width: 1200px) {
   :root {
     --spacing-inline: 80px;
-    /* --article-width: 440px;
-    --article-pic-height: 280px;
-    --article-desc-height: 340px; */
   }
 
   header {
     font-size: 24px;
+    padding-left: 400px;
+    position: relative;
   }
-  header > * {
-    width: 100%;
-  }
-  header h2{
+
+  header h2 {
     margin-top: 0;
+    text-align: left;
   }
+
   .header-pic {
+    left: 64px;
+    top: 50%;
     transform-origin: center right;
-    height: 100%;
+    height: 400px;
+    width: 320px;
     margin: 0;
-    margin-right: 2rem;
-    transform: scale(160%);
+    transform:  translateY(-50%) scale(1.2);
+    position: absolute;
+    
+    /* display: none; */
   }
 
   .header-pic::after {
