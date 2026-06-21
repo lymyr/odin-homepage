@@ -71,7 +71,7 @@ body {
 header,
 .footer-wrapper,
 main {
-  max-width: 120rem;
+  max-width: 1920px;
 }
 
 main,
@@ -313,6 +313,7 @@ footer img {
     gap: 24px;
     align-items: center;
     margin-inline: var(--spacing-inline);
+    justify-content: space-between;
   }
   .footer-wrapper > div {
     margin-inline: 0;
@@ -320,6 +321,7 @@ footer img {
 
   .footer-wrapper picture {
     height: 100%;
+    max-width: 1000px;
   }
   .footer-wrapper img {
     min-height: 100%;
@@ -355,5 +357,43 @@ footer img {
 }
 
 @media screen and (min-width: 1200px) {
+  :root {
+    --spacing-inline: 80px;
+    /* --article-width: 440px;
+    --article-pic-height: 280px;
+    --article-desc-height: 340px; */
+  }
 
+  header {
+    font-size: 24px;
+  }
+  header > * {
+    width: 100%;
+  }
+  header h2{
+    margin-top: 0;
+  }
+  .header-pic {
+    transform-origin: center right;
+    height: 100%;
+    margin: 0;
+    margin-right: 2rem;
+    transform: scale(160%);
+  }
+
+  .header-pic::after {
+    position: absolute;
+    right:auto;
+    top: auto;
+    bottom: 1rem;
+    font-size: 2rem;
+    display:block
+  }
+}
+
+/* for main not aligning with other elements (use spacing-inline + main min width) */
+@media screen and (min-width: 2000px) {
+  main {
+    padding: 0;
+  }
 }
