@@ -65,10 +65,9 @@ body {
   gap:6rem;
   flex-direction: column;
   align-items: center;
-  overflow-x: hidden;
 }
 
-header,
+.header-content-wrapper,
 .footer-wrapper,
 main {
   max-width: 1920px;
@@ -91,8 +90,16 @@ svg {
 
 /* header styles */
 header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
   position: relative;
+  overflow-x: clip;
+}
+
+.header-content-wrapper {
   margin: var(--spacing-block) var(--spacing-inline);
+  position: relative;
 }
 
 header p {
@@ -158,7 +165,7 @@ header::before {
   height: 300%;
   background-color: var(--main-color);
   margin: 0;
-  transform: translate(-50vw, -95%) rotate(-12deg) scale(140%);
+  transform: translate(-50vw, -90%) rotate(-12deg) scale(140%);
   transform-origin: center 75%;
 }
 
@@ -274,7 +281,7 @@ footer img {
   }
 
   /* header styles */
-  header {
+  .header-content-wrapper {
     background-color: white;
     box-shadow: 1px 1px 4px gray;
     padding: 32px;
@@ -302,6 +309,10 @@ footer img {
     top: 2rem;
     right: max(calc(1rem - 32vw), -20rem);
     font-size: 2.8rem;
+  }
+
+  header::before {
+    transform: translate(-50vw, -74%) rotate(-12deg) scale(140%);
   }
 
   /* main styles */
@@ -365,10 +376,11 @@ footer img {
   }
 
   header {
-    margin-top: 10rem;
     font-size: 24px;
+  }
+
+  .header-content-wrapper {
     padding-left: 400px;
-    position: relative;
   }
 
   header h2 {
@@ -385,8 +397,6 @@ footer img {
     margin: 0;
     transform:  translateY(-50%) scale(1.2);
     position: absolute;
-    
-    /* display: none; */
   }
 
   .header-pic::after {
@@ -403,6 +413,12 @@ footer img {
 @media screen and (min-width: 2000px) {
   main {
     padding: 0;
+  }
+}
+
+@media screen and (min-width:3000px) {
+  header::before {
+    transform: translate(-50vw, -60%) rotate(-12deg) scale(140%);
   }
 }
 
